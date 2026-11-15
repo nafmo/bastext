@@ -410,7 +410,7 @@ int outconvert(FILE *input, FILE *output, int adr, basic_t mode, bool uppercase)
 
 		/* Write tokenized line to program */
 		adr += linelength + 2;
-		fputc(adr & 0x7F, output);
+		fputc(adr & 0xFF, output);
 		fputc(adr >> 8, output);
 		fwrite(&buf, linelength, 1, output);
 	}
