@@ -6,7 +6,7 @@ size_t ts2block(uint8_t track, uint8_t sector)
     if (track < 18) return ((size_t) track -  1) * 21 + sector;
     if (track < 25) return ((size_t) track - 18) * 19 + 17 * 21 + sector;
     if (track < 31) return ((size_t) track - 25) * 18 + 17 * 21 + 19 * 7 + sector;
-    return ((size_t) track - 21) * 17 + 17 * 21 + 19 * 7 + 18 * 6 + sector;
+    return ((size_t) track - 31) * 17 + 17 * 21 + 19 * 7 + 18 * 6 + sector;
 }
 
 FILE *opend64(const char *fname, bam_t *bam_p)
