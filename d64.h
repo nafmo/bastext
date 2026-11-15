@@ -31,7 +31,7 @@ typedef struct bam_s
 	uint8_t fill1[2];       /* A0-A1: Filled with 0xA0 */
 	uint8_t id[5];          /* A2-A6: 2 char Disk ID, 0xA0, DOS type, but can be anything */
 	uint8_t fill2[4];       /* A7-AA: Filled with 0xA0 */
-	uint8_t unused2[86];    /* AB-FF: Unused (0x00), used by 40-track extensions or GEOS */
+	uint8_t unused2[85];    /* AB-FF: Unused (0x00), used by 40-track extensions or GEOS */
 } bam_t;
 
 /* Structure for directory entries */
