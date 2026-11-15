@@ -443,6 +443,7 @@ void inconvert(uint8_t *input, size_t len, FILE *output, const char *title, int 
 			}
 			else {
 				nextadr = 0xFFFF;
+				break;
 			}
 		}
 		
