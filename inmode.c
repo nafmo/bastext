@@ -182,6 +182,7 @@ void d642txt(const char *infile, FILE *output, bool allfiles, bool strict, basic
 	uint8_t			sector;
 	bam_t			bam;
 	dirblock_t		dirblock;
+	size_t			dirblocks;
 	char			title[21];
 	uint8_t			*buf, *end;
 
@@ -200,9 +201,12 @@ void d642txt(const char *infile, FILE *output, bool allfiles, bool strict, basic
 	 */
 	buf = malloc(BUFLEN);
 
+	/* Make sure loops don't kill us */
+	dirblocks = 18;
+
 	/* Read the directory; we ignore the BAM completely */
 	sector = 1;
-	while (sector) {
+	while (sector && dirblocks --) {
 		/* Load directory block */
 		fseek(input, 91392 + sector * 256, SEEK_SET);
 		fread(&dirblock, sizeof (dirblock), 1, input);
